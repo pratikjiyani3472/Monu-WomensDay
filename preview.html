@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Women's Day ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#fff5f5,#ffe4e6,#fdf2f8);
+}
+
+.font-display{
+font-family:'Playfair Display',serif;
+}
+
+.heartbeat{
+animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+25%{transform:scale(1.1)}
+50%{transform:scale(1)}
+75%{transform:scale(1.15)}
+}
+
+.quiz-option{
+border:2px solid #e8838f;
+padding:20px;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+background:white;
+}
+
+.quiz-option:hover{
+transform:scale(1.05);
+background:#fff5f5;
+border-color:#c94b4b;
+}
+
+.correct{
+background:#4caf50!important;
+color:white;
+}
+
+.incorrect{
+background:#f44336!important;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+
+<div class="text-7xl heartbeat mb-6">💝</div>
+
+<h1 class="font-display text-5xl text-pink-600 font-bold mb-2">
+Happy Women's Day
+</h1>
+
+<h2 class="font-display text-3xl mb-6 text-pink-500">
+Monu ✨
+</h2>
+
+<p class="max-w-xl text-lg text-gray-700">
+You make my world beautiful with your presence. Today I celebrate the amazing woman you are.
+</p>
+
+</section>
+
+<section class="py-16 text-center">
+
+<h2 class="font-display text-4xl text-pink-600 font-bold mb-10">
+Tap the Heart ❤️
+</h2>
+
+<button id="heartBtn" class="text-7xl heartbeat">
+❤️
+</button>
+
+<p id="loveMessage" class="mt-6 text-xl text-pink-600"></p>
+
+</section>
+
+<section class="py-16 bg-pink-50 text-center">
+
+<h2 class="font-display text-4xl text-pink-600 font-bold mb-4">
+🌍 Our Dream Destination
+</h2>
+
+<p class="mb-8 text-gray-700">
+Which magical place should we go together?
+</p>
+
+<div id="destination-options"
+class="grid md:grid-cols-3 gap-6 max-w-2xl mx-auto">
+</div>
+
+<div id="result" class="hidden mt-10">
+
+<h3 class="text-3xl text-pink-600 font-display mb-3">
+🎉 Yes! Vrindavan! 💕
+</h3>
+
+<p class="text-gray-700">
+Where love blooms forever... just like ours.
+</p>
+
+</div>
+
+</section>
+
+<section class="py-20 text-center">
+
+<p class="font-display text-3xl text-pink-600 mb-6">
+Forever yours, with all my love
+</p>
+
+<div class="text-5xl">
+💖 💝 💗
+</div>
+
+</section>
+
+<script>
+
+const messages=[
+"You are my everything 💕",
+"I fall in love with you every day 🌹",
+"You are the most beautiful person ✨",
+"I'm lucky to have you 💖",
+"You make my life magical 💕"
+]
+
+let i=0
+
+document.getElementById("heartBtn").onclick=()=>{
+document.getElementById("loveMessage").innerText=messages[i]
+i=(i+1)%messages.length
+}
+
+const destinations=[
+{name:"Paris",emoji:"🗼"},
+{name:"Vrindavan",emoji:"🌸"},
+{name:"Maldives",emoji:"🏝️"}
+]
+
+const container=document.getElementById("destination-options")
+
+destinations.forEach((d,index)=>{
+
+const btn=document.createElement("div")
+
+btn.className="quiz-option"
+
+btn.innerHTML=`
+<div class="text-4xl mb-2">${d.emoji}</div>
+<div class="font-semibold">${d.name}</div>
+`
+
+btn.onclick=()=>{
+
+if(index===1){
+
+btn.classList.add("correct")
+
+document.getElementById("result").classList.remove("hidden")
+
+}else{
+
+btn.classList.add("incorrect")
+
+setTimeout(()=>{
+btn.classList.remove("incorrect")
+},600)
+
+}
+
+}
+
+container.appendChild(btn)
+
+})
+
+</script>
+
+</body>
+</html>
